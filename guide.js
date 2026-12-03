@@ -2,12 +2,27 @@
 (function () {
   const root = document.getElementById('guides');
   if (!root) return;
-  const PAL = { k:'#1a1410', s:'#9a6440', S:'#7b4d30', e:'#1d1a16', r:'#c8282e', R:'#8e1b20', w:'#f5efe4', m:'#c9ccd2', c:'#d8c3a0', C:'#b39d77', b:'#1d1a16', t:'#7a1f24' };
-  const F_TOP = ['...kkkk...','..kkkkkk..','..kkssskk.','..kkssek..','..kkssss..','...kSSs...','..wwrrww..','.wwrrrrww.','.s.rrrr.sm','.s.rrrr.s.','...rrrr...','...rrRr...','..rrrRrr..','..rrrRrr..','.rrrrRrrr.','.rrrrRrrr.'];
-  const F_LEG = [['...s..s...','..bb..bb..'], ['....ss....','...bbbb...']];
-  const F_WAVE = ['...kkkk...','..kkkkkk..','..kkssskk.','..kkssek.s','..kkssss.s','...kSSs..s','..wwrrwws.','.wwrrrrww.','.s.rrrr...','.s.rrrr...','...rrrr...','...rrRr...','..rrrRrr..','..rrrRrr..','.rrrrRrrr.','.rrrrRrrr.'];
-  const M_TOP = ['...kkkk...','..kkkkkk..','..kkssss..','..kssses..','..ksssss..','...sSSs...','..ccwtcc..','.cccwtccc.','.ccCwtCcc.','.c.CccC.c.','.s.cccc.s.','...cccc...'];
-  const M_LEG = [['...cc.cc..','...cc.cc..','...cc.cc..','..ccc.ccc.','..ccc.ccc.','..bbb.bbb.'], ['....cccc..','....cccc..','...cc..cc.','...cc..cc.','..ccc..ccc','..bbb..bbb']];
+  /* ===== CAST — swap this block for each new production =====
+     Each lead: name, top (body rows), legs (two walking frames), optional wave (greeting pose).
+     Sprites are 10 px wide; each letter is a colour from pal, '.' is transparent. */
+  const CAST = {
+    project: 'Cinema Hero',
+    pal: { k:'#1a1410', s:'#9a6440', S:'#7b4d30', e:'#1d1a16', r:'#c8282e', R:'#8e1b20', w:'#f5efe4', m:'#c9ccd2', c:'#d8c3a0', C:'#b39d77', b:'#1d1a16', t:'#7a1f24' },
+    lead: {
+      name: 'Female Lead',
+      top: ['...kkkk...','..kkkkkk..','..kkssskk.','..kkssek..','..kkssss..','...kSSs...','..wwrrww..','.wwrrrrww.','.s.rrrr.sm','.s.rrrr.s.','...rrrr...','...rrRr...','..rrrRrr..','..rrrRrr..','.rrrrRrrr.','.rrrrRrrr.'],
+      wave: ['...kkkk...','..kkkkkk..','..kkssskk.','..kkssek.s','..kkssss.s','...kSSs..s','..wwrrwws.','.wwrrrrww.','.s.rrrr...','.s.rrrr...','...rrrr...','...rrRr...','..rrrRrr..','..rrrRrr..','.rrrrRrrr.','.rrrrRrrr.'],
+      legs: [['...s..s...','..bb..bb..'], ['....ss....','...bbbb...']]
+    },
+    partner: {
+      name: 'Male Lead',
+      top: ['...kkkk...','..kkkkkk..','..kkssss..','..kssses..','..ksssss..','...sSSs...','..ccwtcc..','.cccwtccc.','.ccCwtCcc.','.c.CccC.c.','.s.cccc.s.','...cccc...'],
+      legs: [['...cc.cc..','...cc.cc..','...cc.cc..','..ccc.ccc.','..ccc.ccc.','..bbb.bbb.'], ['....cccc..','....cccc..','...cc..cc.','...cc..cc.','..ccc..ccc','..bbb..bbb']]
+    }
+  };
+  const PAL = CAST.pal;
+  const F_TOP = CAST.lead.top, F_WAVE = CAST.lead.wave || CAST.lead.top, F_LEG = CAST.lead.legs;
+  const M_TOP = CAST.partner.top, M_LEG = CAST.partner.legs;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const release = new Date('2026-12-04T00:00:00-05:00').getTime();
 
