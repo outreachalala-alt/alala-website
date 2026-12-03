@@ -7,7 +7,7 @@
 <meta name="description" content="ALALA is a creative universe of film, music and stories. Home of Cinema Hero, Production 001.">
 <link rel="icon" href="brand/wave-white.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Bebas+Neue&family=Courier+Prime&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Bebas+Neue&family=Courier+Prime&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, cinematic, assured — a studio letting the work speak. MAKE WAVES.
    IDEA: the ALALA ocean: the site is a tide you scroll through, the wave mark is the horizon.
@@ -159,16 +159,26 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .pc:nth-child(4){background:linear-gradient(160deg,#1b1b1b,var(--char))}
 .pc:nth-child(5){background:linear-gradient(160deg,#0e3a62,var(--ocean))}
 
-/* keychain */
-.charms{background:radial-gradient(70% 60% at 50% 40%,#f3fafc,#DDF1F7 55%,#bcdbe6);color:var(--deep);position:relative;overflow:hidden;padding-top:clamp(80px,10vw,130px)}
-.ch-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;position:relative;z-index:2}
-.ch-stage{position:relative;height:min(82vh,760px);margin-top:-40px}
-#keys{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-.ch-label{position:absolute;left:50%;bottom:64px;translate:-50% 0;font-size:13px;letter-spacing:.24em;text-transform:uppercase;background:var(--deep);color:var(--sand);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
-.ch-label.on{opacity:1}
-.ch-hint{position:absolute;left:50%;bottom:24px;translate:-50% 0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.5}
+/* arcade */
+.arcade{background:linear-gradient(180deg,var(--deep),#0e3a62);padding:clamp(80px,10vw,130px) 0}
+.ar-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.cab{border:4px solid var(--sand);box-shadow:8px 8px 0 var(--horizon);background:var(--abyss)}
+#game{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;outline:none}
+#game:focus-visible{outline:3px solid var(--horizon);outline-offset:-3px}
+.pad{display:flex;align-items:center;gap:10px;padding:12px;border-top:4px solid var(--sand);flex-wrap:wrap}
+.pad button{font:12px "Press Start 2P",monospace;min-width:52px;min-height:48px;padding:0 14px;background:var(--sand);color:var(--deep);border:0;box-shadow:inset -4px -4px 0 var(--stone);cursor:pointer;touch-action:none;user-select:none}
+.pad button.a{background:#c8282e;color:var(--sand);box-shadow:inset -4px -4px 0 #8e1b20}
+.pad button.down{box-shadow:inset 4px 4px 0 var(--stone);transform:translateY(2px)}
+.pad .keys{flex:1;text-align:center;font:9px/1.6 "Press Start 2P",monospace;opacity:.6;min-width:120px}
+@media(hover:none){.pad .keys{display:none}.pad{justify-content:space-between}}
+/* pixel scroll runner */
+.runner{position:fixed;left:0;right:0;bottom:10px;height:36px;z-index:90;pointer-events:none;opacity:0;transition:opacity .4s}
+.runner.on{opacity:1}
+.runner::before{content:"";position:absolute;left:12px;right:12px;bottom:0;border-bottom:2px dashed rgba(111,179,200,.45)}
+.runner canvas{position:absolute;bottom:2px;left:calc(12px + var(--p,0) * (100% - 44px));width:20px;height:36px;image-rendering:pixelated}
+@media(max-width:600px){.runner{display:none}}
 
-/* work */
+/* work *//* work */
 .work{background:var(--abyss);padding:clamp(90px,12vw,160px) 0}
 .w-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:40px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -259,13 +269,14 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div><span class="mark"></span><div class="bar"><i id="lbar"></i></div></div></div>
+<div class="runner" id="runner" aria-hidden="true"><canvas width="10" height="18"></canvas></div>
 <div class="cur" id="cur"></div><div class="cur-dot" id="curd"></div>
 
 <nav id="nav">
   <a class="brand" href="#top" aria-label="ALALA — back to top"><span class="mark"></span></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <div class="menu" id="menu">
-    <a href="#now">Cinema Hero</a><a href="#props">Props</a><a href="#studio">Originals</a><a href="#work">Work</a><a href="#network">Network</a><a href="#contact">Contact</a>
+    <a href="#now">Cinema Hero</a><a href="#play">Play</a><a href="#studio">Originals</a><a href="#work">Work</a><a href="#network">Network</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -332,12 +343,21 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
   </div>
 </section>
 
-<section class="charms" id="props">
-  <div class="wrap ch-head">
-    <div><p class="caps rv" style="opacity:.6;margin-bottom:18px">Cinema Hero · The props</p><h2 class="mid rv">Pick it up.</h2></div>
-    <p class="rv" style="margin:0;max-width:40ch;opacity:.8">Every charm is a piece of the Cinema Hero set. Grab one, swing it, throw it around.</p>
+<section class="arcade" id="play">
+  <div class="wrap ar-head">
+    <div><p class="caps rv" style="opacity:.6;margin-bottom:18px">Cinema Hero · Player select</p><h2 class="mid rv">Press start.</h2></div>
+    <p class="rv" style="margin:0;max-width:42ch;opacity:.8">Take the leads for a walk on the boardwalk. Jump for the Admit One tickets and collect all five.</p>
   </div>
-  <div class="ch-stage"><canvas id="keys" aria-label="Interactive 3D keychain of Cinema Hero props: microphone, Admit One ticket, ALALA wave fob, clapperboard, film reel and star"></canvas><div class="ch-label" id="chlabel" aria-live="polite"></div><div class="ch-hint">Drag a charm · grab the ring</div></div>
+  <div class="wrap">
+    <div class="cab rv">
+      <canvas id="game" tabindex="0" aria-label="8-bit Cinema Hero game. Arrow keys or A and D to walk, Space to jump, Down or S to swap leads."></canvas>
+      <div class="pad" aria-label="Game controls">
+        <button data-k="L" aria-label="Walk left">&#9664;</button><button data-k="R" aria-label="Walk right">&#9654;</button>
+        <span class="keys">&#8592; &#8594; walk · space jump · S swap</span>
+        <button data-k="S">Swap</button><button data-k="J" class="a">Jump</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="pillars" id="studio">
@@ -395,7 +415,6 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
 <dialog id="dlg" aria-labelledby="dtitle"><button class="x" id="x" aria-label="Close">×</button><div class="md" id="md"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/SVGLoader.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -472,7 +491,7 @@ if (hasT) {
         #include <fog_pars_vertex>
         float w(vec2 p,vec2 d,float f,float s,float a){return a*sin(dot(p,d)*f+uT*s);}
         float h(vec2 p){
-          float r=w(p,normalize(vec2(1.,.35)),.28,.8,.42)+w(p,normalize(vec2(-.6,1.)),.5,1.1,.18)+w(p,normalize(vec2(.2,-1.)),1.1,2.2,.08)+w(p,normalize(vec2(1.,1.)),2.1,3.,.03);
+          float r=w(p,normalize(vec2(1.,.35)),.28,.8,.42)+w(p,normalize(vec2(-.6,1.)),.5,1.1,.18)+w(p,normalize(vec2(.2,-1.)),1.1,2.2,.08)+w(p,normalize(vec2(1.,1.)),2.1,3.,.035)+w(p,normalize(vec2(-1.,.4)),3.3,3.8,.018)+w(p,normalize(vec2(.3,1.)),.17,.5,.25);
           float m=exp(-distance(p,uM*vec2(9.,6.)+vec2(0.,-4.))*.35)*.35*sin(distance(p,uM*vec2(9.,6.)+vec2(0.,-4.))*2.4-uT*4.);
           return (r*.75+m*.6)*uAmp;}
         void main(){
@@ -488,24 +507,31 @@ if (hasT) {
         #include <fog_pars_fragment>
         float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
         float band(float v,float w){float fw=fwidth(v); float d=abs(fract(v+.5)-.5); return (1.-smoothstep(fw*w*.5,fw*w*1.5,d))*smoothstep(.6,.15,fw);}
+        vec3 sky(float y){ return mix(vec3(.72,.85,.89), mix(vec3(.11,.31,.50),vec3(.03,.13,.23),smoothstep(.25,.7,y)), smoothstep(.0,.25,y)); }
         void main(){
           vec3 V=normalize(cameraPosition-vW);
           float dist=length(cameraPosition-vW);
-          float far=smoothstep(3.,38.,dist);
-          float crest=smoothstep(-.2,.6,vH);
-          vec3 col=mix(cDeep,cOcean,far*.8);
-          col=mix(col,cHi,pow(far,2.2)*.75);
-          col*=.82+crest*.32;
-          float fr=pow(1.-max(dot(vN,V),0.),4.);
-          col=mix(col,cHi,fr*.35);
+          float far=smoothstep(3.,40.,dist);
+          vec2 q=vW.xz;
+          vec3 dn=vec3(sin(q.x*3.1+uT*1.7)*.05+sin(q.y*4.3-uT*2.1+q.x)*.04, 0., cos(q.y*3.7+uT*1.3)*.05+sin(q.x*5.7-uT*2.6)*.03);
+          vec3 N=normalize(vN+dn*(1.-far));
+          float crest=smoothstep(-.35,.55,vH);
+          vec3 trough=vec3(.012,.07,.13), body=vec3(.03,.18,.30), teal=vec3(.08,.42,.50);
+          vec3 water=mix(trough,body,crest);
+          vec3 L=normalize(vec3(.45,.35,-1.));
+          float sss=pow(max(dot(V,normalize(-L+N*.55)),0.),3.)*crest;
+          water+=teal*sss*.9;
+          vec3 R=reflect(-V,N);
+          float fr=.03+.97*pow(1.-max(dot(N,V),0.),5.);
+          vec3 col=mix(water,sky(R.y),clamp(fr*1.15,0.,1.));
+          float glint=pow(max(dot(R,L),0.),300.)*1.8+pow(max(dot(R,L),0.),36.)*.12;
+          float lane=smoothstep(.55,.0,abs(vW.x*.09-(.45*(vW.z+20.)*-.02)))*.0;
+          col+=cSand*glint*(.4+far*.9);
+          vec2 f=fract(vW.xz*6.)-.5; float g=hash(floor(vW.xz*6.)+floor(uT*3.));
+          col+=cSand*step(.985,g)*smoothstep(.12,0.,length(f))*pow(max(dot(R,L),0.),10.)*1.4;
           float v=vW.z*.32+vH*1.1;
-          float ln=band(v,.9)*(.16+crest*.22)*(1.-far*.85);
-          col=mix(col,cSand,ln);
-          vec3 L=normalize(vec3(.2,.22,-1.)); vec3 R=reflect(-L,vN);
-          float sp=pow(max(dot(R,V),0.),60.)*smoothstep(.2,.9,far);
-          col+=cSand*sp*.45;
-          vec2 f=fract(vW.xz*5.)-.5; float g=hash(floor(vW.xz*5.)+floor(uT*2.));
-          col+=cSand*step(.988,g)*smoothstep(.14,0.,length(f))*crest*pow(max(dot(R,V),0.),4.)*.8;
+          col=mix(col,cSand,band(v,.7)*(.06+crest*.1)*(1.-far));
+          col=mix(col,vec3(.72,.85,.89),pow(far,3.)*.55);
           gl_FragColor=vec4(col,1.);
           #include <fog_fragment>
         }`
@@ -524,7 +550,7 @@ if (hasT) {
       uni.uT.value = t; uni.uAmp.value += (sea.amp - uni.uAmp.value)*.05;
       uni.uM.value.x += (tmx - uni.uM.value.x)*.04; uni.uM.value.y += (tmy - uni.uM.value.y)*.04;
       cam.position.set(uni.uM.value.x*.6, sea.camY + Math.sin(t*.5)*.08, 6);
-      cam.lookAt(uni.uM.value.x*1.5, .4 - sea.tilt - uni.uM.value.y*.3, -20);
+      cam.lookAt(uni.uM.value.x*1.5, .2 - sea.tilt - uni.uM.value.y*.3, -20);
       renderer.render(scene, cam);
     })();
   }
@@ -688,6 +714,6 @@ if (hasG && !still) {
 }
 }
 </script>
-<script src="keychain.js"></script>
+<script src="pixel.js"></script>
 </body>
 </html>
