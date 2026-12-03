@@ -222,7 +222,16 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .contact h2{font-size:clamp(54px,11vw,170px);letter-spacing:.14em;padding-left:.14em;line-height:.95}
 .contact .lede{margin:28px auto 36px;font-size:18px}
 .contact .row{justify-content:center}
-.addr{margin-top:22px;font-size:14px;letter-spacing:.12em;opacity:.7}
+.addr{margin-top:28px;font-size:14px;letter-spacing:.12em;opacity:.7}
+.cform{max-width:680px;margin:0 auto;text-align:left;display:grid;gap:18px}
+.cform .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cform label{display:grid;gap:8px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.cform input,.cform select,.cform textarea{font:700 16px var(--ff);letter-spacing:.01em;text-transform:none;color:var(--deep);background:#fffaf1;border:1px solid rgba(11,45,75,.25);border-radius:6px;padding:14px 16px;min-height:50px;width:100%}
+.cform textarea{resize:vertical;min-height:140px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--ocean);outline-offset:1px}
+.cform button{justify-self:start}
+.cmsg{min-height:1.5em;margin:0;font-weight:700}
+@media(max-width:600px){.cform .two{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--char);color:var(--sand);padding:36px max(5vw,20px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 footer .wordmark{width:110px;height:24px;color:var(--sand)}
 footer span{opacity:.6}
@@ -387,14 +396,7 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
       <h2 class="big rv">ALALA Network</h2>
       <p class="lede rv">A creative-matching network connecting filmmakers, musicians and other creatives with the people and projects that need them. Small before big — built with real people on real work.</p>
       <div class="roles rv"><span>Filmmakers</span><span>Musicians</span><span>Editors</span><span>Stylists</span><span>Photographers</span><span>Writers</span></div>
-      <form class="join rv" id="join" name="network-access" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
-        <input type="hidden" name="form-name" value="network-access">
-        <p hidden><label>Leave empty <input name="company"></label></p>
-        <label for="em" style="position:absolute;left:-9999px">Email address</label>
-        <input id="em" name="email" type="email" placeholder="Your email" autocomplete="email" required>
-        <button class="btn solid" type="submit">Request access</button>
-      </form>
-      <div class="msg" id="msg" role="status"></div>
+      <div class="row rv"><a class="btn solid" href="#contact">Get in touch</a></div>
     </div>
     <div class="globe rv" aria-hidden="true"><canvas id="globe"></canvas></div>
   </div>
@@ -404,9 +406,22 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
   <div class="wrap">
     <span class="mark rv"></span>
     <h2 class="rv">MAKE<br>WAVES</h2>
-    <p class="lede rv">Collaborations, commissions, press and bookings. Bring the idea — we'll build the world around it.</p>
-    <div class="row rv"><a class="btn dark" href="mailto:outreach.alala@gmail.com">Email the studio</a><a class="btn dark" href="https://instagram.com/alalaverse">Instagram</a></div>
-    <p class="addr rv">outreach.alala@gmail.com · @alalaverse</p>
+    <p class="lede rv">Collaborations, commissions, press and bookings. Bring the idea, and we'll build the world around it.</p>
+    <form class="cform rv" id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave empty <input name="company"></label></p>
+      <div class="two">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>What's it about?
+        <select name="topic"><option>Collaboration</option><option>Commission</option><option>Press</option><option>Booking</option><option>ALALA Network</option><option>Something else</option></select>
+      </label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn dark" type="submit">Send message</button>
+      <p class="cmsg" id="cmsg" role="status"></p>
+    </form>
+    <p class="addr rv">Or write to outreach.alala@gmail.com · @alalaverse on Instagram</p>
   </div>
 </section>
 
@@ -635,19 +650,19 @@ grid.addEventListener('click', e => {
 $('#x').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-/* network form: saved by Netlify Forms; falls back to email elsewhere */
-$('#join').addEventListener('submit', async e => {
+/* contact form: Netlify Forms emails it to the studio; falls back to the email app elsewhere */
+$('#cform').addEventListener('submit', async e => {
   e.preventDefault();
-  const form = e.target, v = $('#em').value.trim(), msg = $('#msg'), btn = form.querySelector('button');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { msg.textContent = 'Enter a valid email address.'; return; }
+  const f = e.target, msg = $('#cmsg'), btn = f.querySelector('button'), d = new FormData(f);
+  if (!d.get('name').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.get('email').trim()) || !d.get('message').trim()) { msg.textContent = 'Please add your name, a valid email and a message.'; return; }
   btn.disabled = true; msg.textContent = 'Sending…';
   try {
-    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString()});
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(d).toString()});
     if (!r.ok) throw new Error(r.status);
-    form.reset(); msg.textContent = "You're on the list. We'll be in touch when the Network opens.";
+    f.reset(); msg.textContent = "Thank you — your message is on its way to the studio.";
   } catch (err) {
-    location.href = `mailto:outreach.alala@gmail.com?subject=${encodeURIComponent('ALALA Network — early access')}&body=${encodeURIComponent('Please add me to the ALALA Network early-access list: ' + v)}`;
-    msg.textContent = 'Your email app should open with your request ready to send. If not, write to outreach.alala@gmail.com.';
+    location.href = `mailto:outreach.alala@gmail.com?subject=${encodeURIComponent('[' + d.get('topic') + '] ' + d.get('name'))}&body=${encodeURIComponent(d.get('message') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')')}`;
+    msg.textContent = 'Your email app should open with the message ready to send.';
   } finally { btn.disabled = false; }
 });
 
