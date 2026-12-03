@@ -1,17 +1,3 @@
-/* waitlist form: one Netlify list (website + /waitlist page) */
-$('#join').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target, msg = $('#msg'), btn = f.querySelector('button'), d = new FormData(f);
-  if (!d.get('name').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.get('email').trim())) { msg.textContent = 'Please add your name and a valid email.'; return; }
-  btn.disabled = true; msg.textContent = 'Adding you…';
-  try {
-    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(d).toString()});
-    if (!r.ok) throw new Error(r.status);
-    f.reset(); msg.textContent = "You're on the waitlist. We'll reach out when ALALA Network opens.";
-  } catch (err) { msg.textContent = 'Something went wrong. Please try again, or email outreach.alala@gmail.com.'; }
-  finally { btn.disabled = false; }
-});
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,7 +82,7 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .cue{position:absolute;bottom:30px;left:50%;translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.4em;opacity:.7}
 .cue b{width:1px;height:44px;background:linear-gradient(var(--sand),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.hero-meta{position:absolute;z-index:3;bottom:30px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+.hero-meta{position:absolute;z-index:3;bottom:96px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:.7}
 .hero-meta.l{left:max(5vw,20px)}.hero-meta.r{right:max(5vw,20px);text-align:right}
 
 /* manifesto */
@@ -173,26 +159,30 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .pc:nth-child(4){background:linear-gradient(160deg,#1b1b1b,var(--char))}
 .pc:nth-child(5){background:linear-gradient(160deg,#0e3a62,var(--ocean))}
 
-/* arcade */
-.arcade{background:linear-gradient(180deg,var(--deep),#0e3a62);padding:clamp(80px,10vw,130px) 0}
-.ar-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.cab{border:4px solid var(--sand);box-shadow:8px 8px 0 var(--horizon);background:var(--abyss)}
-#game{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;outline:none}
-#game:focus-visible{outline:3px solid var(--horizon);outline-offset:-3px}
-.pad{display:flex;align-items:center;gap:10px;padding:12px;border-top:4px solid var(--sand);flex-wrap:wrap}
-.pad button{font:12px "Press Start 2P",monospace;min-width:52px;min-height:48px;padding:0 14px;background:var(--sand);color:var(--deep);border:0;box-shadow:inset -4px -4px 0 var(--stone);cursor:pointer;touch-action:none;user-select:none}
-.pad button.a{background:#c8282e;color:var(--sand);box-shadow:inset -4px -4px 0 #8e1b20}
-.pad button.down{box-shadow:inset 4px 4px 0 var(--stone);transform:translateY(2px)}
-.pad .keys{flex:1;text-align:center;font:9px/1.6 "Press Start 2P",monospace;opacity:.6;min-width:120px}
-@media(hover:none){.pad .keys{display:none}.pad{justify-content:space-between}}
-/* pixel scroll runner */
-.runner{position:fixed;left:0;right:0;bottom:10px;height:36px;z-index:90;pointer-events:none;opacity:0;transition:opacity .4s}
-.runner.on{opacity:1}
-.runner::before{content:"";position:absolute;left:12px;right:12px;bottom:0;border-bottom:2px dashed rgba(111,179,200,.45)}
-.runner canvas{position:absolute;bottom:2px;left:calc(12px + var(--p,0) * (100% - 44px));width:20px;height:36px;image-rendering:pixelated}
-@media(max-width:600px){.runner{display:none}}
+/* pixel guides */
+.guides{position:fixed;left:0;right:0;bottom:0;height:0;z-index:95;pointer-events:none}
+.g{position:absolute;bottom:6px;left:0;width:30px;height:54px;padding:0;border:0;background:none;pointer-events:auto;will-change:transform}
+.g canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 2px 0 rgba(6,26,44,.35))}
+.g-f{cursor:pointer;z-index:2}
+.g-f:focus-visible{outline:2px solid var(--horizon);outline-offset:3px}
+.g-m{z-index:1}
+.g.jump canvas{animation:hop .45s steps(6) both}
+@keyframes hop{40%{transform:translateY(-22px)}100%{transform:none}}
+.bubble,.gmenu{position:absolute;bottom:72px;font:10px/1.7 "Press Start 2P",monospace;color:var(--deep);background:var(--sand);padding:10px 12px;pointer-events:auto;
+  box-shadow:0 -3px 0 var(--deep),0 3px 0 var(--deep),-3px 0 0 var(--deep),3px 0 0 var(--deep),6px 6px 0 rgba(6,26,44,.35)}
+.bubble{max-width:240px;pointer-events:none}
+.bubble::after{content:"";position:absolute;bottom:-11px;left:var(--tail,24px);width:8px;height:8px;background:var(--sand);box-shadow:0 3px 0 var(--deep),-3px 0 0 var(--deep),3px 0 0 var(--deep)}
+.gmenu{display:grid;gap:4px;min-width:200px}
+.gmenu p{margin:0 0 4px;font:inherit;max-width:none}
+.gmenu button{font:inherit;text-align:left;background:none;border:0;color:var(--deep);padding:8px 6px;min-height:36px;cursor:pointer}
+.gmenu button::before{content:"\25B6  ";opacity:0}
+.gmenu button:hover,.gmenu button:focus-visible{background:var(--deep);color:var(--sand);outline:none}
+.gmenu button:hover::before,.gmenu button:focus-visible::before{opacity:1}
+.bubble[hidden],.gmenu[hidden]{display:none}
+@media(max-width:600px){.g{width:22px;height:40px}.bubble,.gmenu{bottom:54px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.g.jump canvas{animation:none}}
 
-/* work *//* work */
+/* work *//* work *//* work */
 .work{background:var(--abyss);padding:clamp(90px,12vw,160px) 0}
 .w-head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:40px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -296,14 +286,19 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div><span class="mark"></span><div class="bar"><i id="lbar"></i></div></div></div>
-<div class="runner" id="runner" aria-hidden="true"><canvas width="10" height="18"></canvas></div>
+<div class="guides" id="guides">
+  <div class="g g-m" aria-hidden="true"><canvas width="10" height="18"></canvas></div>
+  <button class="g g-f" aria-label="Cinema Hero guide: where to?" aria-expanded="false" aria-controls="gmenu"><canvas width="10" height="18"></canvas></button>
+  <div class="bubble" id="bubble" role="status" hidden></div>
+  <div class="gmenu" id="gmenu" hidden></div>
+</div>
 <div class="cur" id="cur"></div><div class="cur-dot" id="curd"></div>
 
 <nav id="nav">
   <a class="brand" href="#top" aria-label="ALALA — back to top"><span class="mark"></span></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <div class="menu" id="menu">
-    <a href="#now">Cinema Hero</a><a href="#play">Play</a><a href="#studio">Originals</a><a href="#work">Work</a><a href="#network">Network</a><a href="#contact">Contact</a>
+    <a href="#now">Cinema Hero</a><a href="#studio">Originals</a><a href="#work">Work</a><a href="#network">Network</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -366,23 +361,6 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
         </div>
       </div>
       <p class="hint">Drag to turn · Tap to flip</p>
-    </div>
-  </div>
-</section>
-
-<section class="arcade" id="play">
-  <div class="wrap ar-head">
-    <div><p class="caps rv" style="opacity:.6;margin-bottom:18px">Cinema Hero · Player select</p><h2 class="mid rv">Press start.</h2></div>
-    <p class="rv" style="margin:0;max-width:42ch;opacity:.8">Take the leads for a walk on the boardwalk. Jump for the Admit One tickets and collect all five.</p>
-  </div>
-  <div class="wrap">
-    <div class="cab rv">
-      <canvas id="game" tabindex="0" aria-label="8-bit Cinema Hero game. Arrow keys or A and D to walk, Space to jump, Down or S to swap leads."></canvas>
-      <div class="pad" aria-label="Game controls">
-        <button data-k="L" aria-label="Walk left">&#9664;</button><button data-k="R" aria-label="Walk right">&#9654;</button>
-        <span class="keys">&#8592; &#8594; walk · space jump · S swap</span>
-        <button data-k="S">Swap</button><button data-k="J" class="a">Jump</button>
-      </div>
     </div>
   </div>
 </section>
@@ -678,6 +656,20 @@ grid.addEventListener('click', e => {
 $('#x').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
+/* waitlist form: one Netlify list (website + /waitlist page) */
+$('#join').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('#msg'), btn = f.querySelector('button'), d = new FormData(f);
+  if (!d.get('name').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.get('email').trim())) { msg.textContent = 'Please add your name and a valid email.'; return; }
+  btn.disabled = true; msg.textContent = 'Adding you…';
+  try {
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(d).toString()});
+    if (!r.ok) throw new Error(r.status);
+    f.reset(); msg.textContent = "You're on the waitlist. We'll reach out when ALALA Network opens.";
+  } catch (err) { msg.textContent = 'Something went wrong. Please try again, or email outreach.alala@gmail.com.'; }
+  finally { btn.disabled = false; }
+});
+
 /* contact form: Netlify Forms emails it to the studio; falls back to the email app elsewhere */
 $('#cform').addEventListener('submit', async e => {
   e.preventDefault();
@@ -757,6 +749,6 @@ if (hasG && !still) {
 }
 }
 </script>
-<script src="pixel.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>
