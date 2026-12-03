@@ -104,4 +104,8 @@
   document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !fem.contains(e.target)) { menu.hidden = true; fem.setAttribute('aria-expanded', false); } });
 
   place(); fx = target; mx = fx - CH() - 12; render();
+  window.alalaGuide = {
+    say: (t, ms) => { menu.hidden = true; say(t, ms || 3200); },
+    celebrate: t => { menu.hidden = true; say(t, 6000); [0, 500, 1000, 1500].forEach(d => setTimeout(() => { jump(fem); setTimeout(() => jump(mal), 120); }, d)); }
+  };
 })();
