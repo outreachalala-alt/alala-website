@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/waitlist"
+  to = "/waitlist.html"
+  status = 200

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the waitlist — ALALA Network</title>
+<meta name="description" content="ALALA Network connects filmmakers, musicians and creatives with the people and projects that need them. Join the waitlist.">
+<link rel="icon" href="brand/wave-white.svg">
+<style>
+/* VOICE: calm invitation. IDEA: a ticket to the next chapter. PICTURE: the wave mark over a deep ocean gradient.
+   COLOUR and TYPE: ALALA Deep Ocean to Ocean, Sand text, Horizon accent; Alala Display. LAYOUT: one centred card. */
+@font-face{font-family:"Alala Display";src:url(fonts/AlalaDisplay-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Alala Display";src:url(fonts/AlalaDisplay-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{--deep:#0B2D4B;--ocean:#2E6FBE;--horizon:#6FB3C8;--foam:#DDF1F7;--sand:#F5EFE4;--abyss:#061a2c;--ff:"Alala Display","Avenir Next",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:40px 20px;color:var(--sand);font:700 16px/1.6 var(--ff);background:linear-gradient(180deg,var(--abyss) 0%,var(--deep) 45%,#1c4f80 72%,#6FB3C8 100%);position:relative;overflow-x:clip}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:30vh;background:url(brand/pattern-wavy.svg) center top/600px;opacity:.08;pointer-events:none}
+main{width:min(560px,100%);text-align:center;position:relative;z-index:1}
+.mark{display:block;margin:0 auto 26px;width:150px;aspect-ratio:1120/455;background:var(--sand);-webkit-mask:url(brand/wave-white.svg) center/contain no-repeat;mask:url(brand/wave-white.svg) center/contain no-repeat}
+.soon{font-weight:400;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--horizon)}
+h1{font-weight:400;font-size:clamp(38px,8vw,60px);line-height:1.05;letter-spacing:.04em;margin:14px 0 16px}
+p{margin:0 auto 28px;max-width:46ch;opacity:.88}
+form{display:grid;gap:12px;text-align:left}
+label{display:grid;gap:6px;font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+input,select{font:700 16px var(--ff);color:var(--sand);background:rgba(6,26,44,.55);border:1px solid rgba(245,239,228,.3);border-radius:10px;padding:0 16px;min-height:52px;width:100%}
+input::placeholder{color:rgba(245,239,228,.45)}
+input:focus,select:focus{outline:2px solid var(--horizon);outline-offset:1px}
+button{margin-top:8px;min-height:54px;border:0;border-radius:999px;background:var(--sand);color:var(--deep);font:400 13px var(--ff);letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+button:hover{background:var(--horizon)}
+button:disabled{opacity:.6}
+.msg{min-height:1.6em;margin-top:14px;color:var(--foam);text-align:center}
+.done h1{margin-top:0}
+a{color:var(--foam)}
+.foot{margin-top:34px;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+  <span class="mark" aria-hidden="true"></span>
+  <div id="formview">
+    <span class="soon">Launching soon</span>
+    <h1>ALALA Network</h1>
+    <p>A creative network connecting filmmakers, musicians and other creatives with the people and projects that need them. Join the waitlist to be first in.</p>
+    <form id="wl" name="waitlist" method="POST" action="/waitlist?joined=1" data-netlify="true" netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="waitlist">
+      <input type="hidden" name="source" id="src" value="waitlist page">
+      <p hidden><label>Leave empty <input name="company"></label></p>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>What do you do?
+        <select name="role"><option value="">Choose one</option><option>Filmmaker / Director</option><option>Musician / Artist</option><option>Editor</option><option>Stylist</option><option>Photographer</option><option>Writer</option><option>Producer</option><option>Something else</option></select>
+      </label>
+      <label>Instagram or portfolio link (optional)<input name="link" placeholder="@handle or https://"></label>
+      <button type="submit">Join the waitlist</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+  <div id="doneview" class="done" hidden>
+    <h1>You're on the list.</h1>
+    <p>We'll reach out when ALALA Network opens. Until then, follow along on <a href="https://instagram.com/alalaverse">@alalaverse</a>.</p>
+  </div>
+  <div class="foot"><a href="/">alalaverse.netlify.app</a></div>
+</main>
+<script>
+{
+const q = new URLSearchParams(location.search);
+const done = () => { document.getElementById('formview').hidden = true; document.getElementById('doneview').hidden = false; };
+if (q.get('joined')) done();
+const ref = q.get('ref') || q.get('utm_source'); if (ref) document.getElementById('src').value = 'waitlist page · ' + ref.slice(0, 60);
+document.getElementById('wl').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById('msg'), btn = f.querySelector('button'), d = new FormData(f);
+  if (!String(d.get('name')).trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')).trim())) { msg.textContent = 'Please add your name and a valid email.'; return; }
+  btn.disabled = true; msg.textContent = 'Adding you…';
+  try {
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(d).toString()});
+    if (!r.ok) throw new Error(r.status);
+    done();
+  } catch (err) { msg.textContent = 'Something went wrong. Please try again, or email outreach.alala@gmail.com.'; btn.disabled = false; }
+});
+}
+</script>
+</body>
+</html>

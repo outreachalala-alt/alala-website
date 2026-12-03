@@ -1,3 +1,17 @@
+/* waitlist form: one Netlify list (website + /waitlist page) */
+$('#join').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = $('#msg'), btn = f.querySelector('button'), d = new FormData(f);
+  if (!d.get('name').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.get('email').trim())) { msg.textContent = 'Please add your name and a valid email.'; return; }
+  btn.disabled = true; msg.textContent = 'Adding you…';
+  try {
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(d).toString()});
+    if (!r.ok) throw new Error(r.status);
+    f.reset(); msg.textContent = "You're on the waitlist. We'll reach out when ALALA Network opens.";
+  } catch (err) { msg.textContent = 'Something went wrong. Please try again, or email outreach.alala@gmail.com.'; }
+  finally { btn.disabled = false; }
+});
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -209,8 +223,12 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .net .lede{font-size:18px;opacity:.85}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 32px}
 .roles span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(111,179,200,.35);border-radius:999px;color:var(--foam)}
-.join{display:flex;gap:10px;flex-wrap:wrap;max-width:540px}
-.join input{flex:1 1 240px;min-height:52px;border-radius:999px;border:1px solid rgba(245,239,228,.3);background:rgba(6,26,44,.6);color:var(--sand);padding:0 24px;font:16px var(--ff)}
+.join{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.join button{grid-column:1/-1;justify-self:start}
+.join select{min-height:52px;border-radius:999px;border:1px solid rgba(245,239,228,.3);background:rgba(6,26,44,.6);color:var(--sand);padding:0 20px;font:16px var(--ff);grid-column:1/-1}
+.sr{position:absolute;left:-9999px}
+@media(max-width:600px){.join{grid-template-columns:minmax(0,1fr)}}
+.join input{min-height:52px;border-radius:999px;border:1px solid rgba(245,239,228,.3);background:rgba(6,26,44,.6);color:var(--sand);padding:0 24px;font:16px var(--ff)}
 .join input::placeholder{color:rgba(245,239,228,.45)}
 .msg{min-height:1.6em;margin-top:14px;font-size:15px;color:var(--foam)}
 .globe{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin-inline:auto}
@@ -396,7 +414,17 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
       <h2 class="big rv">ALALA Network</h2>
       <p class="lede rv">A creative-matching network connecting filmmakers, musicians and other creatives with the people and projects that need them. Small before big — built with real people on real work.</p>
       <div class="roles rv"><span>Filmmakers</span><span>Musicians</span><span>Editors</span><span>Stylists</span><span>Photographers</span><span>Writers</span></div>
-      <div class="row rv"><a class="btn solid" href="#contact">Get in touch</a></div>
+      <div class="rv"><form class="join" id="join" name="waitlist" method="POST" action="/waitlist?joined=1" data-netlify="true" netlify-honeypot="company" novalidate>
+        <input type="hidden" name="form-name" value="waitlist">
+        <p hidden><label>Leave empty <input name="company"></label></p>
+        <label for="wl-name" class="sr">Name</label><input id="wl-name" name="name" placeholder="Your name" autocomplete="name" required>
+        <label for="em" class="sr">Email address</label><input id="em" name="email" type="email" placeholder="Your email" autocomplete="email" required>
+        <label for="wl-role" class="sr">What you do</label>
+        <select id="wl-role" name="role"><option value="">What do you do?</option><option>Filmmaker / Director</option><option>Musician / Artist</option><option>Editor</option><option>Stylist</option><option>Photographer</option><option>Writer</option><option>Producer</option><option>Something else</option></select>
+        <input type="hidden" name="source" value="website">
+        <button class="btn solid" type="submit">Join the waitlist</button>
+      </form>
+      <div class="msg" id="msg" role="status"></div></div>
     </div>
     <div class="globe rv" aria-hidden="true"><canvas id="globe"></canvas></div>
   </div>
@@ -415,7 +443,7 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
         <label>Email<input name="email" type="email" autocomplete="email" required></label>
       </div>
       <label>What's it about?
-        <select name="topic"><option>Collaboration</option><option>Commission</option><option>Press</option><option>Booking</option><option>ALALA Network</option><option>Something else</option></select>
+        <select name="topic"><option>Collaboration</option><option>Commission</option><option>Press</option><option>Booking</option><option>Something else</option></select>
       </label>
       <label>Message<textarea name="message" rows="5" required></textarea></label>
       <button class="btn dark" type="submit">Send message</button>
