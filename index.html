@@ -350,9 +350,11 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
       <h2 class="big rv">ALALA Network</h2>
       <p class="lede rv">A creative-matching network connecting filmmakers, musicians and other creatives with the people and projects that need them. Small before big — built with real people on real work.</p>
       <div class="roles rv"><span>Filmmakers</span><span>Musicians</span><span>Editors</span><span>Stylists</span><span>Photographers</span><span>Writers</span></div>
-      <form class="join rv" id="join" novalidate>
+      <form class="join rv" id="join" name="network-access" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+        <input type="hidden" name="form-name" value="network-access">
+        <p hidden><label>Leave empty <input name="company"></label></p>
         <label for="em" style="position:absolute;left:-9999px">Email address</label>
-        <input id="em" type="email" placeholder="Your email" autocomplete="email" required>
+        <input id="em" name="email" type="email" placeholder="Your email" autocomplete="email" required>
         <button class="btn solid" type="submit">Request access</button>
       </form>
       <div class="msg" id="msg" role="status"></div>
@@ -589,13 +591,20 @@ grid.addEventListener('click', e => {
 $('#x').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-/* network form — opens an email to the studio */
-$('#join').addEventListener('submit', e => {
+/* network form: saved by Netlify Forms; falls back to email elsewhere */
+$('#join').addEventListener('submit', async e => {
   e.preventDefault();
-  const v = $('#em').value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { $('#msg').textContent = 'Enter a valid email address.'; return; }
-  location.href = `mailto:outreach.alala@gmail.com?subject=${encodeURIComponent('ALALA Network — early access')}&body=${encodeURIComponent('Please add me to the ALALA Network early-access list: ' + v)}`;
-  $('#msg').textContent = 'Your email app should open with your request ready to send. If not, write to outreach.alala@gmail.com.';
+  const form = e.target, v = $('#em').value.trim(), msg = $('#msg'), btn = form.querySelector('button');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { msg.textContent = 'Enter a valid email address.'; return; }
+  btn.disabled = true; msg.textContent = 'Sending…';
+  try {
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString()});
+    if (!r.ok) throw new Error(r.status);
+    form.reset(); msg.textContent = "You're on the list. We'll be in touch when the Network opens.";
+  } catch (err) {
+    location.href = `mailto:outreach.alala@gmail.com?subject=${encodeURIComponent('ALALA Network — early access')}&body=${encodeURIComponent('Please add me to the ALALA Network early-access list: ' + v)}`;
+    msg.textContent = 'Your email app should open with your request ready to send. If not, write to outreach.alala@gmail.com.';
+  } finally { btn.disabled = false; }
 });
 
 /* 3D network globe */
