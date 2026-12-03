@@ -32,7 +32,8 @@
   const paint = () => { hudTxt.textContent = (found.length >= 5 ? '★ ' : 'x ') + found.length + '/5'; hud.classList.toggle('won', found.length >= 5); };
   paint();
   hud.addEventListener('click', () => guide().say(found.length >= 5 ? 'All five found. You’re on the list!' : `Five Admit One tickets are hidden on this page. ${5 - found.length} to go!`));
-  addEventListener('scroll', () => hud.classList.toggle('on', scrollY > innerHeight * 0.7), { passive: true });
+  const hudShow = () => hud.classList.toggle('on', scrollY > innerHeight * 0.7);
+  addEventListener('scroll', hudShow, { passive: true }); addEventListener('load', hudShow); setTimeout(hudShow, 600);
 
   function place() {
     SPOTS.forEach(s => {
