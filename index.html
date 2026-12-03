@@ -161,7 +161,7 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 
 /* pixel guides */
 .guides{position:fixed;left:0;right:0;bottom:0;height:0;z-index:95;pointer-events:none}
-.g{position:absolute;bottom:6px;left:0;width:30px;height:54px;padding:0;border:0;background:none;pointer-events:auto;will-change:transform}
+.g{position:absolute;bottom:6px;left:0;width:36px;height:60px;padding:0;border:0;background:none;pointer-events:auto;will-change:transform}
 .g canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 2px 0 rgba(6,26,44,.35))}
 .g-f{cursor:pointer;z-index:2}
 .g-f:focus-visible{outline:2px solid var(--horizon);outline-offset:3px}
@@ -179,7 +179,8 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .gmenu button:hover,.gmenu button:focus-visible{background:var(--deep);color:var(--sand);outline:none}
 .gmenu button:hover::before,.gmenu button:focus-visible::before{opacity:1}
 .bubble[hidden],.gmenu[hidden]{display:none}
-@media(max-width:600px){.g{width:22px;height:40px}.bubble,.gmenu{bottom:54px;font-size:9px}}
+.g-m{z-index:1}
+@media(max-width:600px){.g{width:26px;height:44px}.bubble,.gmenu{bottom:54px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.g.jump canvas{animation:none}}
 
 /* work *//* work *//* work */
@@ -287,8 +288,8 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div><span class="mark"></span><div class="bar"><i id="lbar"></i></div></div></div>
 <div class="guides" id="guides">
-  <div class="g g-m" aria-hidden="true"><canvas width="10" height="18"></canvas></div>
-  <button class="g g-f" aria-label="Cinema Hero guide: where to?" aria-expanded="false" aria-controls="gmenu"><canvas width="10" height="18"></canvas></button>
+  <div class="g g-m" aria-hidden="true"><canvas width="12" height="20"></canvas></div>
+  <button class="g g-f" aria-label="Cinema Hero guide: where to?" aria-expanded="false" aria-controls="gmenu"><canvas width="12" height="20"></canvas></button>
   <div class="bubble" id="bubble" role="status" hidden></div>
   <div class="gmenu" id="gmenu" hidden></div>
 </div>
@@ -298,7 +299,7 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
   <a class="brand" href="#top" aria-label="ALALA — back to top"><span class="mark"></span></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <div class="menu" id="menu">
-    <a href="#now">Cinema Hero</a><a href="#studio">Originals</a><a href="#work">Work</a><a href="#network">Network</a><a href="#contact">Contact</a>
+    <a href="#now">Cinema Hero</a><a href="#studio">Process</a><a href="#work">Work</a><a href="#network">Network</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -333,7 +334,7 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
     <div>
       <p class="caps rv" style="color:var(--horizon)">Production 001 · Volume 001</p>
       <h2 class="big rv">Cinema Hero</h2>
-      <p class="lede rv">The first production from ALALA. A song made like a film, with leads, wardrobe, a full set of props and a mood all its own. World premiere at midnight.</p>
+      <p class="lede rv">The first production from ALALA. A song made like a film, with leads, wardrobe and a mood all its own. World premiere at midnight.</p>
       <div class="rv">
         <div class="count" id="count" aria-live="polite">
           <div><b id="cd">00</b><small>Days</small></div><div><b id="ch">00</b><small>Hours</small></div>
@@ -368,8 +369,8 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
 <section class="pillars" id="studio">
   <div class="pin" id="pin">
     <div class="wrap p-head">
-      <div><p class="caps" style="opacity:.6;margin-bottom:18px">What we make</p><h2 class="mid">Originals, made like films.</h2></div>
-      <p style="margin:0;max-width:42ch;opacity:.8">Every ALALA original gets a full production: leads, wardrobe, a set and a mood of its own. Here is how Cinema Hero came together.</p>
+      <div><p class="caps" style="opacity:.6;margin-bottom:18px">Behind Cinema Hero</p><h2 class="mid">Made like a film.</h2></div>
+      <p style="margin:0;max-width:42ch;opacity:.8">Every ALALA production gets the full treatment: leads, wardrobe and a mood of its own. Here is how Cinema Hero came together.</p>
     </div>
     <div class="p-track" id="ptrack"></div>
   </div>
@@ -378,7 +379,7 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
 <section class="work" id="work">
   <div class="wrap">
     <div class="w-head">
-      <div><p class="caps rv" style="opacity:.6;margin-bottom:18px">Portfolio · Production 001</p><h2 class="big rv">The work</h2></div>
+      <div><p class="caps rv" style="opacity:.6;margin-bottom:18px">Portfolio · Cinema Hero</p><h2 class="big rv">The work</h2></div>
       <div class="chips rv" id="chips" role="group" aria-label="Filter work"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -390,15 +391,15 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
     <div>
       <span class="soon rv"><i></i> Launching soon</span>
       <h2 class="big rv">ALALA Network</h2>
-      <p class="lede rv">A creative-matching network connecting filmmakers, musicians and other creatives with the people and projects that need them. Small before big — built with real people on real work.</p>
-      <div class="roles rv"><span>Filmmakers</span><span>Musicians</span><span>Editors</span><span>Stylists</span><span>Photographers</span><span>Writers</span></div>
+      <p class="lede rv">A creative-matching network for film and music: actors, directors, DOPs, musicians and the crews behind them, connected with the projects that need them. Small before big — built with real people on real work.</p>
+      <div class="roles rv"><span>Actors</span><span>Actresses</span><span>Directors</span><span>DOPs</span><span>Editors</span><span>Musicians</span><span>Stylists</span><span>Writers</span><span>Producers</span></div>
       <div class="rv"><form class="join" id="join" name="waitlist" method="POST" action="/waitlist?joined=1" data-netlify="true" netlify-honeypot="company" novalidate>
         <input type="hidden" name="form-name" value="waitlist">
         <p hidden><label>Leave empty <input name="company"></label></p>
         <label for="wl-name" class="sr">Name</label><input id="wl-name" name="name" placeholder="Your name" autocomplete="name" required>
         <label for="em" class="sr">Email address</label><input id="em" name="email" type="email" placeholder="Your email" autocomplete="email" required>
         <label for="wl-role" class="sr">What you do</label>
-        <select id="wl-role" name="role"><option value="">What do you do?</option><option>Filmmaker / Director</option><option>Musician / Artist</option><option>Editor</option><option>Stylist</option><option>Photographer</option><option>Writer</option><option>Producer</option><option>Something else</option></select>
+        <select id="wl-role" name="role"><option value="">What do you do?</option><option>Actor / Actress</option><option>Director</option><option>DOP / Cinematographer</option><option>Editor / Colourist</option><option>Musician / Artist</option><option>Stylist / Wardrobe</option><option>Hair &amp; Makeup</option><option>Writer</option><option>Producer</option><option>Something else</option></select>
         <input type="hidden" name="source" value="website">
         <button class="btn solid" type="submit">Join the waitlist</button>
       </form>
@@ -442,22 +443,33 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
 {
 /* ============ PORTFOLIO — add new work here ============ */
 const WORK = [
-  {id:'cinema-hero', title:'Cinema Hero', cat:'Originals', year:'2026', img:'brand/ticket.png',
-   role:'Original single · Production 001', status:'World premiere Dec 4, 2026',
+  {id:'cinema-hero', title:'Cinema Hero', cat:'Single', year:'2026', img:'brand/cinema-hero-cover.jpg',
+   role:'Original single · Production 001', status:'Out Dec 4, 2026 · all streaming platforms',
    desc:'The first ALALA production: a song built like a film. Released on every streaming platform at midnight on December 4.',
    link:'https://instagram.com/alalaverse', linkLabel:'Follow the release'},
-  {id:'production-001', title:'Production 001 Campaign', cat:'Campaigns', year:'2026', img:'brand/production-001.png',
+  {id:'the-stills', title:'The Stills', cat:'Music video', year:'2026', img:'brand/the-stills.jpg',
+   role:'Music video · Cinema Hero', status:'Frames from the video',
+   desc:'Red curtains, a vintage mic and a spotlight: frames from the Cinema Hero music video.',
+   link:'https://instagram.com/alalaverse', linkLabel:'See it on Instagram'},
+  {id:'production-001', title:'Production 001', cat:'Campaign', year:'2026', img:'brand/production-001.jpg',
    role:'Launch campaign · Creative direction', status:'Live on @alalaverse',
-   desc:'The rollout for Cinema Hero: the Production 001 reveal, the female and male lead looks, the props, and the moodboard, posted as one connected story.',
+   desc:'The reveal that opened the Cinema Hero rollout: Volume 001, the first production from ALALA.',
+   link:'https://instagram.com/alalaverse', linkLabel:'See it on Instagram'},
+  {id:'the-palette', title:'The Palette', cat:'Campaign', year:'2026', img:'brand/the-palette.jpg',
+   role:'Colour story · Cinema Hero', status:'Live on @alalaverse',
+   desc:'Nine colours, one film. Cinema Red, Oxblood, Vintage Cream and Tungsten Amber set the look of every frame.',
+   link:'https://instagram.com/alalaverse', linkLabel:'See it on Instagram'},
+  {id:'release-ticket', title:'Admit One', cat:'Campaign', year:'2026', img:'brand/release-ticket.jpg',
+   role:'Release announcement · Cinema Hero', status:'Live on @alalaverse',
+   desc:'The world premiere ticket for Cinema Hero: December 4, 12:00 AM, all streaming platforms.',
    link:'https://instagram.com/alalaverse', linkLabel:'See it on Instagram'}
-];
+]
 /* Filters appear automatically once the work spans more than one category. */
 const CATS = ['All', ...new Set(WORK.map(w => w.cat))];
 /* What ALALA makes right now. When new work begins (music releases, studio work, live), add a STUDIO entry or a new section. */
 const STUDIO = [
   {t:'Female Lead', k:'Cast', d:'Four looks. One voice.', g:'lead'},
   {t:'Male Lead', k:'Cast', d:'Four looks. One presence.', g:'lead'},
-  {t:'The Props', k:'Set', d:'Nine pieces. One set.', g:'clap'},
   {t:'The Moodboard', k:'Color', d:'Two boards. One mood.', g:'board'},
   {t:'Premiere', k:'Release', d:'December 4, midnight. All streaming platforms.', g:'ticket'}
 ];
@@ -689,7 +701,7 @@ $('#cform').addEventListener('submit', async e => {
 /* 3D network globe */
 {
   const cv = $('#globe'), g = cv.getContext('2d');
-  const labels = ['Filmmakers','Musicians','Editors','Stylists','Photographers','Writers','Directors','Producers'];
+  const labels = ['Actors','Directors','DOPs','Editors','Musicians','Stylists','Writers','Producers'];
   const N = 180, pts = [];
   for (let i = 0; i < N; i++) { const y = 1 - (i/(N-1))*2, r = Math.sqrt(1-y*y), th = i*2.39996; pts.push({x:Math.cos(th)*r, y, z:Math.sin(th)*r, l: i % 22 === 5 ? labels[(i/22|0) % labels.length] : null}); }
   const links = []; for (let i = 0; i < N; i++) for (let j = i+1; j < N; j++) { const d = Math.hypot(pts[i].x-pts[j].x, pts[i].y-pts[j].y, pts[i].z-pts[j].z); if (d < .26) links.push([i,j]); }

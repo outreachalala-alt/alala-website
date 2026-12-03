@@ -7,17 +7,19 @@
      Sprites are 10 px wide; each letter is a colour from pal, '.' is transparent. */
   const CAST = {
     project: 'Cinema Hero',
-    pal: { k:'#1a1410', s:'#9a6440', S:'#7b4d30', e:'#1d1a16', r:'#c8282e', R:'#8e1b20', w:'#f5efe4', m:'#c9ccd2', c:'#d8c3a0', C:'#b39d77', b:'#1d1a16', t:'#7a1f24' },
+    // drawn from stills of the Cinema Hero music video
+    pal: { k:'#1a1410', s:'#a8714a', S:'#85553a', e:'#1d1a16', d:'#b0102a', p:'#f1ead8', r:'#8f1d2c', R:'#5e1220', m:'#2b2b2b', M:'#c9ccd2',
+           B:'#141414', b:'#2c2c2c', w:'#f3efe6', W:'#d6d0c4', G:'#fafafa', P:'#141414', h:'#0b0b0b' },
     lead: {
       name: 'Female Lead',
-      top: ['...kkkk...','..kkkkkk..','..kkssskk.','..kkssek..','..kkssss..','...kSSs...','..wwrrww..','.wwrrrrww.','.s.rrrr.sm','.s.rrrr.s.','...rrrr...','...rrRr...','..rrrRrr..','..rrrRrr..','.rrrrRrrr.','.rrrrRrrr.'],
-      wave: ['...kkkk...','..kkkkkk..','..kkssskk.','..kkssek.s','..kkssss.s','...kSSs..s','..wwrrwws.','.wwrrrrww.','.s.rrrr...','.s.rrrr...','...rrrr...','...rrRr...','..rrrRrr..','..rrrRrr..','.rrrrRrrr.','.rrrrRrrr.'],
-      legs: [['...s..s...','..bb..bb..'], ['....ss....','...bbbb...']]
+      top: ['...kkkkk....','..kkkkkkkk..','.kkkssssskk.','.kkssdsssk..','.kksesesskk.','.kkssssssk..','.kkkssddsk..','kkk.SsssS.k.','kk..psppss..','kk.rrrrrrr..','k.srrrrrrsMM','..srrrrrrsmm','...rrrrrr.m.','...rrRrrr...','..rrrRrrrr..','..rrrRrrrr..','.rrrrRrrrrr.','.rrrrRrrrrr.'],
+      wave: ['...kkkkk....','..kkkkkkkk..','.kkkssssskks','.kkssdsssk.s','.kksesesskks','.kkssssssk.s','.kkkssddsk.s','kkk.SsssS.ks','kk..psppss..','kk.rrrrrrr..','k.srrrrrrr..','..srrrrrrr..','...rrrrrr...','...rrRrrr...','..rrrRrrrr..','..rrrRrrrr..','.rrrrRrrrrr.','.rrrrRrrrrr.'],
+      legs: [['...ss..ss...','..RR...RR...'], ['....ssss....','...RRRRR....']]
     },
     partner: {
       name: 'Male Lead',
-      top: ['...kkkk...','..kkkkkk..','..kkssss..','..kssses..','..ksssss..','...sSSs...','..ccwtcc..','.cccwtccc.','.ccCwtCcc.','.c.CccC.c.','.s.cccc.s.','...cccc...'],
-      legs: [['...cc.cc..','...cc.cc..','...cc.cc..','..ccc.ccc.','..ccc.ccc.','..bbb.bbb.'], ['....cccc..','....cccc..','...cc..cc.','...cc..cc.','..ccc..ccc','..bbb..bbb']]
+      top: ['..k.kk.k....','.kkkkkkkkk..','kkkkkkkkkkk.','.kkssssskk..','.kksesessk..','.kksssssk...','..skkkks....','...SsssS....','..BBwwwBB...','.BBBwWwBBB..','.BBBwwwBBB..','.BbBwWwBbB..','.BbBwwwBbB..','.G.BBBBB.G..','...BBBBB....','...PP.PP....','...PP.PP....','...PP.PP....'],
+      legs: [['...PP.PP....','..hhh.hhh...'], ['....PPPP....','...hhhhhh...']]
     }
   };
   const PAL = CAST.pal;
@@ -29,17 +31,17 @@
   const LINES = {
     top: ['Welcome to the ALALA verse!', 'Scroll and we’ll show you around.'],
     'studio-intro': ['Film. Music. Stories.', 'This is who we are.'],
-    now: [() => Date.now() < release ? 'Cinema Hero drops Dec 4 at midnight!' : 'Cinema Hero is out now!', 'Grab your Admit One. Drag the ticket!'],
-    studio: ['Every original gets a full production.', 'Four looks. One voice.'],
+    now: [() => Date.now() < release ? 'Cinema Hero drops Dec 4 at midnight!' : 'Cinema Hero is out now!', 'Drag the ticket. Spin it around!'],
+    studio: ['Every production gets the full treatment.', 'Four looks. One voice.'],
     work: ['Tap a card to see the work.', 'Production 001, start to finish.'],
-    network: ['Creatives! Join the waitlist.', 'Filmmakers, musicians, stylists…'],
+    network: ['Creatives! Join the waitlist.', 'Actors, directors, DOPs…'],
     contact: ['Say hi. We read everything.', 'Let’s make waves.']
   };
-  const DEST = [['Top', 'top'], ['Cinema Hero', 'now'], ['Originals', 'studio'], ['The work', 'work'], ['Network', 'network'], ['Contact', 'contact']];
+  const DEST = [['Top', 'top'], ['Cinema Hero', 'now'], ['Process', 'studio'], ['The work', 'work'], ['Network', 'network'], ['Contact', 'contact']];
 
   const draw = (cv, rows, legs, flip) => {
     const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height);
-    [...rows, ...legs].forEach((row, j) => { for (let i = 0; i < 10; i++) { const ch = row[flip ? 9 - i : i]; if (ch !== '.') { x.fillStyle = PAL[ch]; x.fillRect(i, j, 1, 1); } } });
+    [...rows, ...legs].forEach((row, j) => { for (let i = 0, n = row.length; i < n; i++) { const ch = row[flip ? n - 1 - i : i]; if (ch !== '.') { x.fillStyle = PAL[ch]; x.fillRect(i, j, 1, 1); } } });
   };
   const fem = root.querySelector('.g-f'), mal = root.querySelector('.g-m');
   const fc = fem.querySelector('canvas'), mc = mal.querySelector('canvas');
