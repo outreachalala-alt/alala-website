@@ -160,6 +160,12 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .pc:nth-child(5){background:linear-gradient(160deg,#0e3a62,var(--ocean))}
 
 .fill{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+.trail{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.trail img{position:absolute;width:clamp(180px,17vw,260px);aspect-ratio:16/9;object-fit:cover;translate:-50% -50%;transform:rotate(var(--r)) scale(.55);opacity:0;border-radius:2px;box-shadow:0 22px 44px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.trail img.in{opacity:1;transform:rotate(var(--r)) scale(1)}
+.trail img.out{opacity:0;transform:rotate(var(--r)) scale(.9) translateY(12px);transition-duration:.6s}
+#now{position:relative}
+#now>.wrap{position:relative;z-index:2}
 /* pixel guides */
 .guides{position:fixed;left:0;right:0;bottom:0;height:0;z-index:95;pointer-events:none}
 .g{position:absolute;bottom:6px;left:0;width:36px;height:60px;padding:0;border:0;background:none;pointer-events:auto;will-change:transform}
@@ -335,7 +341,7 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
     <div>
       <p class="caps rv" style="color:var(--horizon)">Production 001 · Volume 001</p>
       <h2 class="big rv">Cinema Hero</h2>
-      <p class="lede rv">The first production from ALALA. A song made like a film, with leads, wardrobe and a mood all its own. World premiere at midnight.</p>
+      <p class="lede rv">The first production from ALALA. A song made like a film, with leads, wardrobe and a mood all its own. Out now on every streaming platform.</p>
       <div class="rv">
         <div class="count" id="count" aria-live="polite">
           <div><b id="cd">00</b><small>Days</small></div><div><b id="ch">00</b><small>Hours</small></div>
@@ -344,7 +350,7 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
         <div class="out" id="out">Out now · All platforms</div>
       </div>
       <div class="facts rv"><span>December 4 · 12:00 AM ET</span><span>All streaming platforms</span></div>
-      <div class="row rv"><a class="btn solid" href="https://instagram.com/alalaverse">Follow the drop</a><a class="btn" href="#work">Behind the production</a></div>
+      <div class="row rv"><a class="btn solid" href="https://instagram.com/alalaverse">Follow @alalaverse</a><a class="btn" href="#work">Behind the production</a></div>
     </div>
     <div>
       <div class="stage" id="stage">
@@ -764,5 +770,6 @@ if (hasG && !still) {
 </script>
 <script src="guide.js"></script>
 <script src="pour.js"></script>
+<script src="trail.js"></script>
 </body>
 </html>
