@@ -10,8 +10,13 @@
   let n = 0, lx = null, ly = null, z = 1;
   const GAP = 90, LIFE = 1100, MAX = 9;
   host.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || e.target.closest('.stage, a, button')) { lx = null; return; }
-    const r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const col = host.querySelector('.now-grid > div:nth-child(2)');
+    if (e.pointerType !== 'mouse' || e.buttons || !col) { lx = null; return; }
+    const c = col.getBoundingClientRect(), pad = 60;
+    if (e.clientX < c.left - pad || e.clientX > c.right + pad || e.clientY < c.top - pad || e.clientY > c.bottom + pad) { lx = null; return; }
+    const r = host.getBoundingClientRect(), half = Math.min(130, innerWidth * 0.085);
+    // keep every frame inside the ticket's column so nothing covers the words
+    const x = Math.max(c.left - r.left + half, Math.min(c.right - r.left - half, e.clientX - r.left)), y = e.clientY - r.top;
     if (lx !== null && Math.hypot(x - lx, y - ly) < GAP) return;
     lx = x; ly = y;
     const img = document.createElement('img');
