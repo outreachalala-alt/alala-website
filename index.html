@@ -149,7 +149,13 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .p-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
 .p-track{display:flex;gap:24px;padding-left:max(5vw,20px);will-change:transform}
 .pc{flex:0 0 clamp(290px,34vw,460px);aspect-ratio:4/5;border-radius:4px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;position:relative;overflow:hidden;color:var(--sand)}
-.pc h3{font-size:clamp(34px,4vw,54px);letter-spacing:.08em;margin-top:auto;position:relative}
+.pc h3{font-size:clamp(28px,3.2vw,44px);letter-spacing:.08em;margin-top:auto;position:relative}
+.pc-media{position:relative;margin:18px 0 22px;aspect-ratio:16/10;border-radius:3px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.pc-media img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-media .sw{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:100%;height:100%}
+.pc-media .sw span{display:block}
+.pc .pc-meta{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:10px;font-weight:400}
+.pc-link{position:relative;margin-top:14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:3px}
 .pc p{position:relative;opacity:.86;margin:14px 0 0;font-size:16px}
 .pc .caps{position:relative;font-size:11px;opacity:.75}
 .pc .glyph{position:absolute;right:-12%;top:8%;width:78%;aspect-ratio:1;opacity:.22}
@@ -157,6 +163,8 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .pc:nth-child(2){background:linear-gradient(160deg,var(--ocean),var(--horizon))}
 .pc:nth-child(3){background:linear-gradient(160deg,#c9bfb1,var(--stone));color:var(--deep)}
 .pc:nth-child(4){background:linear-gradient(160deg,#1b1b1b,var(--char))}
+.pc:nth-child(1) .pc-media img{object-position:60% 40%}
+.pc:nth-child(4) .pc-media img{object-position:50% 32%}
 .pc:nth-child(5){background:linear-gradient(160deg,#0e3a62,var(--ocean))}
 
 .fill{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
@@ -475,10 +483,10 @@ const WORK = [
 const CATS = ['All', ...new Set(WORK.map(w => w.cat))];
 /* What ALALA makes right now. When new work begins (music releases, studio work, live), add a STUDIO entry or a new section. */
 const STUDIO = [
-  {t:'Female Lead', k:'Cast', d:'Four looks. One voice.', g:'lead'},
-  {t:'Male Lead', k:'Cast', d:'Four looks. One presence.', g:'lead'},
-  {t:'The Moodboard', k:'Color', d:'Two boards. One mood.', g:'board'},
-  {t:'Premiere', k:'Release', d:'December 4, midnight. All streaming platforms.', g:'ticket'}
+  {t:'Female Lead', k:'Cast', d:'Four looks. One voice.', img:'brand/stills/still-02.jpg', meta:'Played by Lavanya Ande'},
+  {t:'Male Lead', k:'Cast', d:'Four looks. One presence.', img:'brand/male-lead.jpg', meta:'Played by Sris Jakka'},
+  {t:'The Moodboard', k:'Colour', d:'Two boards. One mood.', swatches:[['Cinema Red','#C8101A'],['Oxblood','#621823'],['Vintage Cream','#F0DFC0'],['Tungsten Amber','#D49445'],['Espresso Brown','#38251F'],['Soft Black','#181515'],['Chrome','#B8B6AF'],['Ivory','#F5F0E6'],['Dusty Rose','#C97979']], meta:'Red curtains, chrome mics and tungsten light'},
+  {t:'Premiere', k:'Release', d:'December 4 at midnight. Out now on every streaming platform.', img:'brand/cinema-hero-cover.jpg', link:['Listen now','https://ffm.to/2xanq33']}
 ];
 const RELEASE = new Date('2026-12-04T00:00:00-05:00').getTime();
 /* ======================================================== */
@@ -635,7 +643,9 @@ const GLYPHS = {
   board:`<svg class="glyph" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="10" y="16" width="36" height="30"/><rect x="54" y="16" width="36" height="46"/><rect x="10" y="54" width="36" height="30"/><rect x="54" y="70" width="36" height="14"/></svg>`,
   ticket:`<svg class="glyph" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10 30h80v12a8 8 0 0 0 0 16v12H10V58a8 8 0 0 0 0-16z"/><path d="M30 30v40" stroke-dasharray="3 3"/><path d="M42 46h36M42 54h24"/></svg>`
 };
-$('#ptrack').innerHTML = STUDIO.map(p => `<article class="pc">${GLYPHS[p.g]||''}<span class="caps">${esc(p.k)}</span><h3>${esc(p.t.toUpperCase())}</h3><p>${esc(p.d)}</p></article>`).join('');
+$('#ptrack').innerHTML = STUDIO.map(p => `<article class="pc"><span class="caps">${esc(p.k)}</span>
+  <div class="pc-media">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.t)} from the Cinema Hero music video" loading="lazy">` : `<div class="sw">${(p.swatches||[]).map(([n,c]) => `<span style="background:${esc(c)}" title="${esc(n)}"></span>`).join('')}</div>`}</div>
+  <h3>${esc(p.t.toUpperCase())}</h3><p>${esc(p.d)}</p>${p.meta ? `<p class="pc-meta">${esc(p.meta)}</p>` : ''}${p.link ? `<a class="pc-link" href="${esc(p.link[1])}">${esc(p.link[0])} &rarr;</a>` : ''}</article>`).join('');
 
 /* work grid */
 let cat = 'All';
