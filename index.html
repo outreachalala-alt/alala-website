@@ -74,8 +74,8 @@ nav.solid{background:rgba(6,26,44,.72);backdrop-filter:blur(14px);padding-block:
 .moon{position:absolute;top:16%;right:18%;width:34px;height:34px;border-radius:50%;box-shadow:-7px 5px 0 0 var(--sand);rotate:-20deg;opacity:.9}
 .hero-ui{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2;padding:0 20px}
 .lockup{display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
-.lockup .mark{width:clamp(180px,26vw,360px);aspect-ratio:1120/455;color:var(--sand)}
-.lockup .wordmark{width:clamp(240px,40vw,560px);aspect-ratio:1520/333;color:var(--sand);margin-top:clamp(14px,2vw,26px)}
+.lockup .mark{width:clamp(180px,26vw,360px);height:auto;aspect-ratio:1120/455;background:none;-webkit-mask:none;mask:none}
+.lockup .wordmark{width:clamp(240px,40vw,560px);height:auto;aspect-ratio:1520/333;background:none;-webkit-mask:none;mask:none;margin-top:clamp(14px,2vw,26px)}
 .tagline{margin-top:22px;font-size:clamp(12px,1.3vw,16px);letter-spacing:.5em;padding-left:.5em;display:flex;gap:1.2em;align-items:center}
 .tagline i{width:4px;height:4px;border-radius:50%;background:currentColor}
 .waves-line{position:absolute;bottom:13vh;left:0;right:0;text-align:center;z-index:2;font-size:clamp(34px,6vw,84px);letter-spacing:.2em;padding-left:.2em;opacity:0}
@@ -323,7 +323,7 @@ dialog::backdrop{background:rgba(6,26,44,.8);backdrop-filter:blur(8px)}
   <div class="moon" aria-hidden="true"></div>
   <div class="hero-ui">
     <h1 class="lockup" id="lockup" aria-label="ALALA — Film, Music, Stories">
-      <span class="mark"></span><span class="wordmark"></span>
+      <img class="mark" src="brand/wave-white.svg" alt="" width="1120" height="455"><img class="wordmark" src="brand/wordmark-white.svg" alt="ALALA" width="1520" height="333">
       <span class="tagline">FILM <i></i> MUSIC <i></i> STORIES</span>
     </h1>
   </div>
@@ -462,23 +462,15 @@ const WORK = [
    role:'Original single · Production 001', status:'Out now · all streaming platforms',
    desc:'The first ALALA production: a song built like a film. Released on every streaming platform at midnight on December 4.',
    link:'https://ffm.to/2xanq33', linkLabel:'Listen now'},
-  {id:'the-stills', title:'The Stills', cat:'Music video', year:'2026', img:'brand/the-stills.jpg',
-   role:'Music video · Cinema Hero', status:'Frames from the video',
-   desc:'Red curtains, a vintage mic and a spotlight: frames from the Cinema Hero music video.',
+  {id:'music-video', title:'Cinema Hero, the music video', cat:'Music video', year:'2026', img:'brand/music-video.jpg',
+   role:'Music video · Production 001', status:'Out now on YouTube',
+   desc:'Red curtains, a vintage mic and a spotlight. The leads, the looks and the mood of Cinema Hero, made like a film.',
    link:'https://youtu.be/Do7UVE1k_-8', linkLabel:'Watch the music video'},
-  {id:'production-001', title:'Production 001', cat:'Campaign', year:'2026', img:'brand/production-001.jpg',
-   role:'Launch campaign · Creative direction', status:'Live on @alalaverse',
-   desc:'The reveal that opened the Cinema Hero rollout: Volume 001, the first production from ALALA.',
-   link:'https://instagram.com/alalaverse', linkLabel:'See it on Instagram'},
-  {id:'the-palette', title:'The Palette', cat:'Campaign', year:'2026', img:'brand/the-palette.jpg',
-   role:'Colour story · Cinema Hero', status:'Live on @alalaverse',
-   desc:'Nine colours, one film. Cinema Red, Oxblood, Vintage Cream and Tungsten Amber set the look of every frame.',
-   link:'https://instagram.com/alalaverse', linkLabel:'See it on Instagram'},
-  {id:'release-ticket', title:'Admit One', cat:'Campaign', year:'2026', img:'brand/on-the-list.jpg',
+  {id:'release-campaign', title:'The release campaign', cat:'Campaign', year:'2026', img:'brand/on-the-list.jpg',
    role:'Release announcement · Cinema Hero', status:'Live on @alalaverse',
    desc:'The world premiere ticket for Cinema Hero: December 4, 12:00 AM, all streaming platforms.',
    link:'https://instagram.com/alalaverse', linkLabel:'See it on Instagram'}
-]
+];
 /* Filters appear automatically once the work spans more than one category. */
 const CATS = ['All', ...new Set(WORK.map(w => w.cat))];
 /* What ALALA makes right now. When new work begins (music releases, studio work, live), add a STUDIO entry or a new section. */
